@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Chit Lay</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#ffffff;
+    color:#111111;
+    font-family:Georgia, serif;
+    overflow-y:auto;
+    padding:30px 0;
+}
+
+.container{
+    text-align:center;
+    max-width:700px;
+    padding:30px;
+}
+
+h1{
+    font-size:3rem;
+    font-weight:normal;
+}
+
+.subtitle{
+    color:#666;
+    font-style:italic;
+    margin-bottom:35px;
+}
+
+button{
+    background:#111;
+    color:white;
+    border:none;
+    padding:15px 35px;
+    border-radius:50px;
+    font-size:1rem;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.message{
+    display:none;
+    margin-top:10px;
+    margin-bottom:50px;
+    font-size:1.15rem;
+    line-height:2;
+    animation:fadeIn 1.5s ease;
+}
+
+.signature{
+    margin-top:15px;
+    color:#555;
+    font-style:italic;
+}
+
+.heart{
+    position:absolute;
+    color:#cfcfcf;
+    user-select:none;
+    animation:float 10s linear infinite;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+
+    20%{
+        opacity:1;
+    }
+
+    to{
+        transform:translateY(-100px);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>♡ For My Chit Lay ♡</h2>
+
+    <p class="subtitle">
+        A little message for you
+    </p>
+
+    <button id="openBtn" onclick="showMessage()">
+        Open My Heart
+    </button>
+
+    <div class="message" id="message">
+
+    Good Morning, Babe ❤️<br>
+
+    I hope you recover soon.<br>
+
+    I'm sorry that you have to go to work even when you're feeling unwell.<br>
+
+    I wish I could be there to take care of you. Just focus on getting better.<br>
+
+    Please drink plenty of water and take your medicine.<br>
+
+    When you're feeling better, I'll make a special chicken dinner for you. 🤍<br>
+
+    May God protect you, watch over you, give you strength, and heal you completely.<br>
+
+    I'm sending you all my love, the warmest hug, and a kiss.<br>
+
+    Get well soon, my Chakkera. Seeing you healthy and smiling again is all I want. ❤️
+
+    <div class="signature">
+        With all my love ♡
+    </div>
+
+</div>
+
+</div>
+
+<script>
+function showMessage() {
+    document.getElementById("message").style.display = "block";
+    document.getElementById("openBtn").style.display = "none";
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+
+    heart.classList.add("heart");
+    heart.innerHTML = "♡";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 10000);
+}
+
+setInterval(createHeart, 900);
+</script>
+
+</body>
+</html>
